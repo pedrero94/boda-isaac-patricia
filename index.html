@@ -531,6 +531,30 @@ sendButton.addEventListener('click', () => {
   sendButton.disabled = true;
   sendNext();
 });
+  function actualizarCuentaAtras() {
+  const fechaBoda = new Date('2027-09-25T12:00:00+02:00').getTime();
+  const ahora = Date.now();
+  const diferencia = fechaBoda - ahora;
+
+  if (diferencia <= 0) {
+    document.getElementById('countdown').innerHTML =
+      '<div style="width:100%">¡HOY ES NUESTRO GRAN DÍA! ❤️</div>';
+    return;
+  }
+
+  const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+  const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
+  const segundos = Math.floor((diferencia / 1000) % 60);
+
+  document.getElementById('days').textContent = dias;
+  document.getElementById('hours').textContent = horas;
+  document.getElementById('minutes').textContent = minutos;
+  document.getElementById('seconds').textContent = segundos;
+}
+
+actualizarCuentaAtras();
+setInterval(actualizarCuentaAtras, 1000);
 </script>
 </body>
 </html>
