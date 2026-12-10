@@ -486,8 +486,10 @@ filesInput.addEventListener('change', () => {
   selectedFiles = Array.from(filesInput.files);
   const total = selectedFiles.reduce((sum, f) => sum + f.size, 0);
 
-  fileList.textContent = selectedFiles.length
-    ? selectedFiles.map(f => '• ' + f.name).join('\n')
+ fileList.textContent = selectedFiles.length
+    ? 'Has seleccionado ' + selectedFiles.length +
+      (selectedFiles.length === 1 ? ' archivo:\n' : ' archivos:\n') +
+      selectedFiles.map(f => '• ' + f.name).join('\n')
     : 'Todavía no has seleccionado archivos.';
 
   const tooLarge = selectedFiles.some(f => f.size > 20 * 1024 * 1024);
