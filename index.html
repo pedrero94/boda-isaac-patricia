@@ -53,6 +53,26 @@ main {
   color: var(--green);
   letter-spacing: 15px;
   margin: 18px 0;
+  animation: florAparece 3s ease-in-out infinite alternate;
+}
+
+.floral-divider {
+  animation: florAparece 4s ease-in-out infinite alternate;
+}
+
+.footer-flower {
+  animation: florAparece 3s ease-in-out infinite alternate;
+}
+
+@keyframes florAparece {
+  from {
+    opacity: .55;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
 }
 
 h1 {
