@@ -110,7 +110,7 @@ filesInput.addEventListener('change', () => {
     ? selectedFiles.map(f => '• ' + f.name).join('\n')
     : 'Todavía no has seleccionado archivos.';
 
-  const tooLarge = selectedFiles.some(f => f.size > 12 * 1024 * 1024);
+  const tooLarge = selectedFiles.some(f => f.size > 20 * 1024 * 1024);
   sendButton.disabled = !selectedFiles.length || tooLarge || uploading;
 
   statusBox.textContent = tooLarge
