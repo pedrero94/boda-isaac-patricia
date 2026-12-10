@@ -168,7 +168,8 @@ if (file.size > 20 * 1024 * 1024) {
     const base64 = reader.result.split(',')[1];
 
     document.getElementById('dataField').value = base64;
-    document.getElementById('nameField').value = file.name;
+    const guestName = document.getElementById('guestName').value.trim();
+document.getElementById('nameField').value = (guestName ? guestName + ' - ' : '') + file.name;
     document.getElementById('mimeField').value = file.type;
 
     uploadTimeout = setTimeout(() => {
