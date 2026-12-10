@@ -170,7 +170,11 @@ if (file.size > 20 * 1024 * 1024) {
     document.getElementById('dataField').value = base64;
     const guestName = document.getElementById('guestName').value.trim();
 document.getElementById('nameField').value = (guestName ? guestName + ' - ' : '') + file.name;
-    document.getElementById('mimeField').value = file.type;
+   document.getElementById('mimeField').value = file.type;
+
+statusBox.textContent = 'Enviando archivo: ' + document.getElementById('nameField').value;
+
+form.submit();
 
     uploadTimeout = setTimeout(() => {
       if (uploading) {
