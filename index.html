@@ -91,12 +91,21 @@ h1 {
 }
 
 .panel {
+  position: relative;
   margin: 45px 0 30px;
-  padding: 38px 25px;
-  background: #fffefa;
-  border: 1px solid #ded7c5;
-  border-radius: 4px;
-  box-shadow: 0 12px 35px rgba(65,75,55,.07);
+  padding: 45px 28px;
+  background: linear-gradient(145deg, #fffefa, #f7f6ed);
+  border: 1px solid #d9d4c2;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(65,75,55,.10);
+}
+
+.panel::before {
+  content: "❧";
+  display: block;
+  color: #8a9b7c;
+  font-size: 32px;
+  margin-bottom: 12px;
 }
 
 h2 {
