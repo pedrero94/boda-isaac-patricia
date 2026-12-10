@@ -305,8 +305,6 @@ document.getElementById('nameField').value = (guestName ? guestName + ' - ' : ''
    document.getElementById('mimeField').value = file.type;
 
 
-form.submit();
-
     uploadTimeout = setTimeout(() => {
       if (uploading) {
         uploading = false;
