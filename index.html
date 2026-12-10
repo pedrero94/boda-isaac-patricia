@@ -128,13 +128,12 @@ function sendNext() {
 
   const file = selectedFiles[currentIndex];
 
-  if (file.size > 12 * 1024 * 1024) {
-    statusBox.textContent = 'El archivo ' + file.name + ' supera los 12 MB.';
+if (file.size > 20 * 1024 * 1024) {
+    statusBox.textContent = 'El archivo ' + file.name + ' supera los 20 MB.';
     uploading = false;
     sendButton.disabled = false;
     return;
   }
-
   statusBox.textContent =
     'Preparando archivo ' + (currentIndex + 1) +
     ' de ' + selectedFiles.length + ': ' + file.name;
