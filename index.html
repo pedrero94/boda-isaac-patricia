@@ -1,1 +1,198 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boda Isaac y Patricia</title>
+<style>
+:root {
+  --green:#667b65;
+  --dark:#34483a;
+  --cream:#faf8f1;
+  --gold:#b59b68;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--cream);color:var(--dark);
+  font-family:Georgia,'Times New Roman',serif;
+}
+main{
+  max-width:650px;margin:35px auto;padding:25px;
+  text-align:center;
+}
+.leaves{font-size:30px;color:var(--green);letter-spacing:9px}
+h1{font-size:clamp(34px,8vw,52px);font-weight:normal;margin:15px 0 5px}
+.names{font-size:19px;color:var(--green);letter-spacing:3px}
+.date{margin:18px 0;color:var(--gold);letter-spacing:3px}
+.line{width:90px;border-top:1px solid var(--gold);margin:25px auto}
+.intro{font-size:17px;line-height:1.7}
+.panel{
+  margin:28px 0;padding:25px 20px;background:#fff;
+  border:1px solid #e8e1d2;border-radius:18px;
+}
+.upload{
+  display:block;margin:20px auto;padding:16px;
+  border:1px dashed var(--green);border-radius:12px;
+  color:var(--dark);background:#f8f8f2;
+  cursor:pointer;font-size:16px;
+}
+input[type=file]{display:none}
+button{
+  background:var(--green);color:white;border:0;
+  padding:15px 28px;border-radius:30px;
+  font-size:16px;cursor:pointer;margin-top:12px;
+}
+button:disabled{opacity:.5;cursor:wait}
+#status{margin-top:20px;line-height:1.6;white-space:pre-line}
+#fileList{font-size:14px;color:#667b65;line-height:1.7}
+footer{margin-top:35px;color:var(--gold);font-style:italic}
+</style>
+</head>
+<body>
+<main>
+  <div class="leaves">❀ ✿ ❀</div>
+  <h1>Nuestra boda</h1>
+  <div class="names">ISAAC &amp; PATRICIA</div>
+  <div class="date">25 · 09 · 2027</div>
+  <div class="line"></div>
+  <p class="intro">
+    Queremos guardar cada instante de este día tan especial.
+    <br>¡Ayúdanos compartiendo tus fotos y vídeos!
+  </p>
+
+  <section class="panel">
+    <h2>Comparte tus recuerdos</h2>
+    <p>Selecciona las fotos y vídeos que quieras enviarnos.</p>
+
+    <label class="upload" for="files">
+      🌿 Seleccionar fotos y vídeos
+    </label>
+    <input id="files" type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm,video/3gpp,video/x-msvideo" multiple>
+
+    <div id="fileList">Todavía no has seleccionado archivos.</div>
+    <button id="send" disabled>Enviar recuerdos</button>
+    <div id="status" role="status"></div>
+  </section>
+
+  <footer>Gracias por formar parte de nuestra historia ♡</footer>
+  <div class="leaves">❀ ✿ ❀</div>
+</main>
+
+<iframe name="uploadFrame" id="uploadFrame" style="display:none"></iframe>
+
+<form id="uploadForm"
+      method="POST"
+      target="uploadFrame"
+      action="https://script.google.com/macros/s/AKfycbwEo_-bcNY02gc010xv9VqJ4cq_Nn_ht49oE6T7LyGzqjqSxx8idVXhv2RIivbukgHH/exec">
+  <input type="hidden" name="data" id="dataField">
+  <input type="hidden" name="fileName" id="nameField">
+  <input type="hidden" name="mimeType" id="mimeField">
+</form>
+
+<script>
+const filesInput = document.getElementById('files');
+const sendButton = document.getElementById('send');
+const statusBox = document.getElementById('status');
+const fileList = document.getElementById('fileList');
+const form = document.getElementById('uploadForm');
+
+let selectedFiles = [];
+let uploading = false;
+let currentIndex = 0;
+let uploadTimeout;
+
+filesInput.addEventListener('change', () => {
+  selectedFiles = Array.from(filesInput.files);
+  const total = selectedFiles.reduce((sum, f) => sum + f.size, 0);
+
+  fileList.textContent = selectedFiles.length
+    ? selectedFiles.map(f => '• ' + f.name).join('\n')
+    : 'Todavía no has seleccionado archivos.';
+
+  const tooLarge = selectedFiles.some(f => f.size > 12 * 1024 * 1024);
+  sendButton.disabled = !selectedFiles.length || tooLarge || uploading;
+
+  statusBox.textContent = tooLarge
+    ? 'Cada archivo debe pesar como máximo 12 MB.'
+    : '';
+});
+
+function sendNext() {
+  if (currentIndex >= selectedFiles.length) {
+    uploading = false;
+    sendButton.disabled = false;
+    statusBox.textContent = '¡Todos los archivos se han enviado! Gracias por compartirlos ❤️';
+    return;
+  }
+
+  const file = selectedFiles[currentIndex];
+
+  if (file.size > 12 * 1024 * 1024) {
+    statusBox.textContent = 'El archivo ' + file.name + ' supera los 12 MB.';
+    uploading = false;
+    sendButton.disabled = false;
+    return;
+  }
+
+  statusBox.textContent =
+    'Preparando archivo ' + (currentIndex + 1) +
+    ' de ' + selectedFiles.length + ': ' + file.name;
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    const base64 = reader.result.split(',')[1];
+
+    document.getElementById('dataField').value = base64;
+    document.getElementById('nameField').value = file.name;
+    document.getElementById('mimeField').value = file.type;
+
+    uploadTimeout = setTimeout(() => {
+      if (uploading) {
+        uploading = false;
+        sendButton.disabled = false;
+        statusBox.textContent =
+          'No hemos podido confirmar la recepción. Comprueba tu conexión e inténtalo de nuevo.';
+      }
+    }, 90000);
+
+    form.submit();
+  };
+
+  reader.onerror = () => {
+    uploading = false;
+    sendButton.disabled = false;
+    statusBox.textContent = 'No se ha podido leer ' + file.name;
+  };
+
+  reader.readAsDataURL(file);
+}
+
+window.addEventListener('message', event => {
+  if (event.data && event.data.type === 'uploadResult' && uploading) {
+    clearTimeout(uploadTimeout);
+
+    if (!event.data.success) {
+      uploading = false;
+      sendButton.disabled = false;
+      statusBox.textContent = 'Error al subir el archivo: ' + event.data.message;
+      return;
+    }
+
+    currentIndex++;
+    sendNext();
+  }
+});
+
+sendButton.addEventListener('click', () => {
+  if (uploading || !selectedFiles.length) return;
+
+  uploading = true;
+  currentIndex = 0;
+  sendButton.disabled = true;
+  sendNext();
+});
+</script>
+</body>
+</html>
