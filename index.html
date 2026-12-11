@@ -435,6 +435,83 @@ footer span {
   white-space: nowrap;
 }
 
+.ranking-podium {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  align-items: end;
+  margin: 30px 0;
+}
+
+.podium-card {
+  padding: 18px 5px;
+  border-radius: 12px 12px 5px 5px;
+  background: #edf1e8;
+  border: 1px solid #d8dfd1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.podium-first {
+  min-height: 155px;
+  background: linear-gradient(160deg, #f8edc9, #ead9a5);
+  border-color: #c9ad68;
+}
+
+.podium-second {
+  min-height: 125px;
+  background: linear-gradient(160deg, #f1f1ed, #d9ddd8);
+}
+
+.podium-third {
+  min-height: 110px;
+  background: linear-gradient(160deg, #f3e1d1, #e6c6aa);
+}
+
+.podium-medal {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.podium-name {
+  font-size: 14px;
+  font-weight: bold;
+  display: block;
+}
+
+.podium-count {
+  font-size: 13px;
+  margin-top: 7px;
+  display: block;
+}
+
+.competition-message {
+  margin: 20px 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f7f3e8;
+  border: 1px solid #e4d8bd;
+  color: #64705e;
+  line-height: 1.7;
+  text-align: center;
+  font-style: italic;
+}
+
+@media (max-width: 380px) {
+  .ranking-podium {
+    gap: 5px;
+  }
+
+  .podium-card {
+    padding: 14px 3px;
+  }
+
+  .podium-name {
+    font-size: 12px;
+  }
+}
+
 </style>
 </head>
 <body>
