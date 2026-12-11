@@ -646,6 +646,61 @@ sendButton.addEventListener('click', () => {
 
 actualizarCuentaAtras();
 setInterval(actualizarCuentaAtras, 1000);
+  
+function mostrarRanking(datos) {
+  const lista = document.getElementById('rankingList');
+
+  if (!datos || datos.length === 0) {
+    lista.textContent = '¡Todavía no hay fotografías en el ranking!';
+    return;
+  }
+
+  lista.innerHTML = '';
+
+  datos.forEach((invitado, indice) => {
+    const fila = document.createElement('div');
+    fila.className = 'ranking-item';
+
+    const medallas = ['🥇', '🥈', '🥉'];
+    const posicion = medallas[indice] || (indice + 1) + 'º';
+
+    const puesto = document.createElement('span');
+    puesto.className = 'ranking-position';
+    puesto.textContent = posicion;
+
+    const nombre = document.createElement('span');
+    nombre.className = 'ranking-name';
+    nombre.textContent = invitado.nombre;
+
+    const puntos = document.createElement('span');
+    puntos.className = 'ranking-points';
+    puntos.textContent = invitado.fotos + 
+      (invitado.fotos === 1 ? ' foto' : ' fotos');
+
+    fila.append(puesto, nombre, puntos);
+    lista.appendChild(fila);
+  });
+}
+
+function cargarRanking() {
+  const anterior = document.getElementById('rankingScript');
+  if (anterior) anterior.remove();
+
+  const script = document.createElement('script');
+  script.id = 'rankingScript';
+  script.src = 'https://script.google.com/macros/s/AKfycbwEo_-bcNY02gc010xv9VqJ4cq_Nn_ht49oE6T7LyGzqjqSxx8idVXhv2RIivbukgHH/exec?callback=mostrarRanking&t=' + Date.now();
+
+  script.onerror = () => {
+    document.getElementById('rankingList').textContent =
+      'No se ha podido cargar el ranking. Inténtalo más tarde.';
+  };
+
+  document.body.appendChild(script);
+}
+
+cargarRanking();
+setInterval(cargarRanking, 30000);
+
 </script>
 </body>
 </html>
