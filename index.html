@@ -730,7 +730,14 @@ setInterval(actualizarCuentaAtras, 1000);
 function mostrarRanking(datos) {
   const lista = document.getElementById('rankingList');
   lista.innerHTML = '';
+const totalFotos = (datos || []).reduce(
+  (total, invitado) => total + invitado.fotos,
+  0
+);
 
+document.getElementById('totalFotos').textContent =
+  '📸 Entre todos hemos compartido ' +
+  totalFotos + ' fotografías. ¡Y seguimos sumando recuerdos! ❤️';
   if (!datos || datos.length === 0) {
     lista.textContent = '¡Todavía no hay fotografías en el ranking!';
     return;
