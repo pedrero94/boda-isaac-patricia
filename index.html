@@ -726,24 +726,88 @@ setInterval(actualizarCuentaAtras, 1000);
   
 function mostrarRanking(datos) {
   const lista = document.getElementById('rankingList');
+  lista.innerHTML = '';
 
   if (!datos || datos.length === 0) {
     lista.textContent = '¡Todavía no hay fotografías en el ranking!';
     return;
   }
 
-  lista.innerHTML = '';
+  // Podio de los tres primeros
+  const podio = document.createElement('div');
+  podio.className = 'ranking-podium';
+
+  const posiciones = [
+    { indice: 1, clase: 'podium-second', medalla: '🥈' },
+    { indice: 0, clase: 'podium-first', medalla: '🥇' },
+    { indice: 2, clase: 'podium-third', medalla: '🥉' }
+  ];
+
+  posiciones.forEach(pos => {
+    const invitado = datos[pos.indice];
+    if (!invitado) return;
+
+    const tarjeta = document.createElement('div');
+    tarjeta.className = 'podium-card ' + pos.clase;
+
+    const medalla = document.createElement('span');
+    medalla.className = 'podium-medal';
+    medalla.textContent = pos.medalla;
+
+    const nombre = document.createElement('span');
+    nombre.className = 'podium-name';
+    nombre.textContent = invitado.nombre;
+
+    const fotos = document.createElement('span');
+    fotos.className = 'podium-count';
+    fotos.textContent = invitado.fotos + ' fotos';
+
+    tarjeta.append(medalla, nombre, fotos);
+    podio.appendChild(tarjeta);
+  });
+
+  lista.appendChild(podio);
+
+  // Mensaje de competición
+  if (datos.length >= 4) {
+    const tercero = datos[2];
+    const cuarto = datos[3];
+    const diferencia = tercero.fotos - cuarto.fotos + 1;
+
+    const mensaje = document.createElement('div');
+    mensaje.className = 'competition-message';
+
+    if (diferencia === 1) {
+      mensaje.textContent = '🔥 ¡' + cuarto.nombre +
+        ' está empatado con el tercer puesto! ¡Una foto puede cambiarlo todo!';
+    } else {
+      mensaje.textContent = '🔥 ¡A ' + cuarto.nombre +
+        ' le faltan ' + diferencia +
+        ' fotos para entrar en el podio!';
+    }
+
+    lista.appendChild(mensaje);
+  } else {
+    const mensaje = document.createElement('div');
+    mensaje.className = 'competition-message';
+    mensaje.textContent = '¡Animaos a subir fotos! Todavía hay puestos en el podio por conquistar. ❤️';
+    lista.appendChild(mensaje);
+  }
+
+  // Clasificación completa
+  const titulo = document.createElement('h3');
+  titulo.textContent = 'Clasificación completa';
+  titulo.style.textAlign = 'center';
+  titulo.style.fontWeight = 'normal';
+  lista.appendChild(titulo);
 
   datos.forEach((invitado, indice) => {
     const fila = document.createElement('div');
     fila.className = 'ranking-item';
 
-    const medallas = ['🥇', '🥈', '🥉'];
-    const posicion = medallas[indice] || (indice + 1) + 'º';
-
     const puesto = document.createElement('span');
     puesto.className = 'ranking-position';
-    puesto.textContent = posicion;
+    puesto.textContent = (indice + 1) + 'º';
 
     const nombre = document.createElement('span');
     nombre.className = 'ranking-name';
@@ -751,13 +815,14 @@ function mostrarRanking(datos) {
 
     const puntos = document.createElement('span');
     puntos.className = 'ranking-points';
-    puntos.textContent = invitado.fotos + 
+    puntos.textContent = invitado.fotos +
       (invitado.fotos === 1 ? ' foto' : ' fotos');
 
     fila.append(puesto, nombre, puntos);
     lista.appendChild(fila);
   });
 }
+
 
 function cargarRanking() {
   const anterior = document.getElementById('rankingScript');
