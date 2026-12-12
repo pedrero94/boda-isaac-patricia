@@ -866,6 +866,68 @@ function cargarRanking() {
 cargarRanking();
 setInterval(cargarRanking, 30000);
 
+
+// HISTORIAL DE PENALIZACIONES
+
+function mostrarPenalizaciones(datos) {
+  const contenedor = document.getElementById('penalizacionesList');
+  contenedor.innerHTML = '';
+
+  if (!datos || datos.length === 0) {
+    contenedor.textContent = '¡Todavía no hay penalizaciones! ❤️';
+    return;
+  }
+
+  datos.forEach(movimiento => {
+    const fila = document.createElement('div');
+    fila.className = 'ranking-item';
+
+    const informacion = document.createElement('div');
+    informacion.style.flex = '1';
+    informacion.style.textAlign = 'left';
+
+    const nombre = document.createElement('strong');
+    nombre.textContent = movimiento.invitado;
+
+    const motivo = document.createElement('div');
+    motivo.textContent = 'Motivo: ' + movimiento.motivo;
+
+    const puntos = document.createElement('div');
+    puntos.textContent = '−1 punto';
+    puntos.style.color = '#a34d4d';
+    puntos.style.fontWeight = 'bold';
+
+    const fecha = document.createElement('small');
+    fecha.textContent = new Date(movimiento.fecha).toLocaleDateString('es-ES');
+
+    informacion.append(nombre, motivo, puntos, fecha);
+    fila.appendChild(informacion);
+    contenedor.appendChild(fila);
+  });
+}
+
+function cargarPenalizaciones() {
+  const anterior = document.getElementById('penalizacionesScript');
+  if (anterior) anterior.remove();
+
+  const script = document.createElement('script');
+  script.id = 'penalizacionesScript';
+  script.src = 'https://script.google.com/macros/s/AKfycbwEo_-bcNY02gc010xv9VqJ4cq_Nn_ht49oE6T7LyGzqjqSxx8idVXhv2RIivbukgHH/exec?callback=mostrarPenalizaciones&t=' + Date.now();
+
+  script.onerror = () => {
+    document.getElementById('penalizacionesList').textContent =
+      'No se ha podido cargar el historial.';
+  };
+
+  document.body.appendChild(script);
+}
+
+cargarPenalizaciones();
+setInterval(cargarPenalizaciones, 30000);
 </script>
+</body>
+</html>
+
+
 </body>
 </html>
