@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -278,7 +277,8 @@ footer {
     font-size: 15px;
   }
 }
-  .welcome {
+
+.welcome {
   max-width: 390px;
   margin: 20px auto 30px;
   color: #78866f;
@@ -287,7 +287,8 @@ footer {
   line-height: 1.8;
   letter-spacing: .5px;
 }
-  footer {
+
+footer {
   margin-top: 45px;
   color: #78866f;
   font-style: italic;
@@ -316,7 +317,8 @@ footer span {
   margin-top: 18px;
   font-style: normal;
 }
-  .countdown-title {
+
+.countdown-title {
   color: #78866f;
   font-style: italic;
   font-size: 17px;
@@ -368,7 +370,8 @@ footer span {
     font-size: 21px;
   }
 }
-  main {
+
+main {
   animation: entradaSuave 1.5s ease both;
 }
 
@@ -391,7 +394,8 @@ footer span {
     animation: none;
   }
 }
-  .floral-divider {
+
+.floral-divider {
   color: #8a9b7c;
   font-size: 34px;
   letter-spacing: 12px;
@@ -399,7 +403,7 @@ footer span {
   opacity: .9;
   animation: florAparece 4s ease-in-out infinite alternate;
 }
-  
+
 #rankingList {
   margin-top: 25px;
   text-align: left;
@@ -512,115 +516,420 @@ footer span {
   }
 }
 
+/* PANTALLA DE ENTRADA: SOBRE Y LACRE */
+.envelope-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(232,238,227,.95), transparent 38%),
+    radial-gradient(ellipse at 85% 82%, rgba(238,232,217,.95), transparent 40%),
+    #faf8f1;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+.envelope-intro::before,
+.envelope-intro::after {
+  content: "❀";
+  position: absolute;
+  color: #9aaa8c;
+  opacity: .42;
+  font-size: clamp(42px, 8vw, 76px);
+  pointer-events: none;
+}
+
+.envelope-intro::before {
+  top: 8%;
+  left: 9%;
+  transform: rotate(-18deg);
+}
+
+.envelope-intro::after {
+  right: 9%;
+  bottom: 8%;
+  transform: rotate(18deg);
+}
+
+.envelope-scene {
+  width: min(390px, 86vw);
+  text-align: center;
+  transform: translateY(0);
+  transition: transform .8s ease, opacity .8s ease;
+}
+
+.envelope-heading {
+  margin: 0 0 28px;
+  color: #50664e;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(23px, 5vw, 30px);
+  font-style: italic;
+  font-weight: normal;
+  letter-spacing: .5px;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.55 / 1;
+  filter: drop-shadow(0 18px 22px rgba(52,70,56,.18));
+  perspective: 1000px;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #c5cbb9;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #81947a, #687d65 65%, #566b55);
+}
+
+.envelope-paper {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 7%;
+  bottom: 8%;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  color: #50664e;
+  background: #faf8f1;
+  border: 1px solid #e4ddc9;
+  font-family: Georgia, 'Times New Roman', serif;
+  transition: transform .8s ease;
+}
+
+.envelope-paper strong {
+  font-size: clamp(22px, 5vw, 29px);
+  font-weight: normal;
+  font-style: italic;
+}
+
+.envelope-paper span {
+  color: #b69a68;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, #71866b, #5f755c);
+  clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 4px;
+}
+
+.envelope-flap {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: 66%;
+  background: linear-gradient(165deg, #8b9b80, #71866b);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform .85s cubic-bezier(.2,.7,.2,1), opacity .5s ease;
+  backface-visibility: hidden;
+}
+
+.wax-seal {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 54%;
+  width: 76px;
+  height: 76px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #f7e9c9;
+  background: radial-gradient(circle at 35% 28%, #d7bd83, #a8874f 58%, #806239);
+  box-shadow: inset 0 2px 5px rgba(255,255,255,.45), inset 0 -4px 7px rgba(75,48,20,.25), 0 5px 12px rgba(35,45,33,.28);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 24px;
+  letter-spacing: -3px;
+  cursor: pointer;
+  transition: transform .25s ease, filter .25s ease, opacity .35s ease;
+  animation: sealPulse 2.4s ease-in-out infinite;
+}
+
+.wax-seal:hover {
+  transform: translate(-50%, -50%) scale(1.07);
+  filter: brightness(1.07);
+}
+
+.wax-seal:focus-visible {
+  outline: 3px solid #344638;
+  outline-offset: 5px;
+}
+
+.envelope-hint {
+  margin: 28px 0 0;
+  color: #78866f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: .4px;
+}
+
+@keyframes sealPulse {
+  0%, 100% {
+    box-shadow: inset 0 2px 5px rgba(255,255,255,.45), inset 0 -4px 7px rgba(75,48,20,.25), 0 5px 12px rgba(35,45,33,.28);
+  }
+  50% {
+    box-shadow: inset 0 2px 5px rgba(255,255,255,.5), inset 0 -4px 7px rgba(75,48,20,.25), 0 7px 20px rgba(182,154,104,.48);
+  }
+}
+
+.envelope-intro.is-opening .envelope-flap {
+  transform: rotateX(180deg);
+  opacity: .35;
+}
+
+.envelope-intro.is-opening .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.7) rotate(18deg);
+  pointer-events: none;
+}
+
+.envelope-intro.is-opening .envelope-paper {
+  transform: translateY(-42%);
+}
+
+.envelope-intro.is-opening .envelope-scene {
+  transform: scale(1.06);
+  opacity: .35;
+}
+
+.envelope-intro.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#siteContent {
+  opacity: 0;
+  visibility: hidden;
+}
+
+body.site-open #siteContent {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (max-width: 480px) {
+  .wax-seal {
+    width: 68px;
+    height: 68px;
+    font-size: 22px;
+  }
+
+  .envelope-hint {
+    margin-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-intro,
+  .envelope-scene,
+  .envelope-flap,
+  .wax-seal,
+  .envelope-paper {
+    transition-duration: .01ms !important;
+    animation: none !important;
+  }
+}
 </style>
 </head>
 <body>
-<main>
+
+<div class="envelope-intro" id="envelopeIntro">
+  <div class="envelope-scene">
+    <h2 class="envelope-heading">Una invitación especial para ti</h2>
+
+    <div class="envelope" aria-label="Sobre de boda cerrado">
+      <div class="envelope-back"></div>
+
+      <div class="envelope-paper">
+        <strong>Isaac &amp; Patricia</strong>
+        <span>25 · 09 · 2027</span>
+      </div>
+
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
+
+      <button class="wax-seal" id="openEnvelope" type="button" aria-label="Abrir el sobre">
+        I&nbsp;P
+      </button>
+    </div>
+
+    <p class="envelope-hint">Pulsa el lacre para abrir</p>
+  </div>
+</div>
+
+<main id="siteContent">
+
   <div class="leaves">❀ ✿ ❀</div>
+
   <h1>Nuestra boda</h1>
-<div class="names">ISAAC &amp; PATRICIA</div>
 
-<div class="floral-divider">
-  ❧ ❀ ❧
-</div>
+  <div class="names">ISAAC &amp; PATRICIA</div>
 
-<div class="date">25 · 09 · 2027</div>
-  <div class="countdown-title">Faltan para nuestro gran día...</div>
+  <div class="floral-divider">
+    ❧ ❀ ❧
+  </div>
 
-<div id="countdown" class="countdown">
-  <div><strong id="days">0</strong><span>DÍAS</span></div>
-  <div><strong id="hours">0</strong><span>HORAS</span></div>
-  <div><strong id="minutes">0</strong><span>MINUTOS</span></div>
-  <div><strong id="seconds">0</strong><span>SEGUNDOS</span></div>
-</div>
+  <div class="date">25 · 09 · 2027</div>
+
+  <div class="countdown-title">
+    Faltan para nuestro gran día...
+  </div>
+
+  <div id="countdown" class="countdown">
+    <div><strong id="days">0</strong><span>DÍAS</span></div>
+    <div><strong id="hours">0</strong><span>HORAS</span></div>
+    <div><strong id="minutes">0</strong><span>MINUTOS</span></div>
+    <div><strong id="seconds">0</strong><span>SEGUNDOS</span></div>
+  </div>
+
   <div class="welcome">
-  Dos historias, un camino y toda una vida por delante.
-</div>
+    Dos historias, un camino y toda una vida por delante.
+  </div>
+
   <div class="line"></div>
+
   <p class="intro">
     Queremos guardar cada instante de este día tan especial.
     <br>¡Ayúdanos compartiendo tus fotos y vídeos!
   </p>
-<section class="panel" id="lockedMessage">
-  <h2>🌿 Nuestros recuerdos se abrirán pronto</h2>
-  <p>La subida de fotografías y vídeos estará disponible cuando llegue nuestro gran día.</p>
-  <p>¡Gracias por acompañarnos! ❤️</p>
-</section>
-<section class="panel" id="uploadPanel" style="display:none;">
+
+  <section class="panel" id="lockedMessage">
+    <h2>🌿 Nuestros recuerdos se abrirán pronto</h2>
+    <p>La subida de fotografías y vídeos estará disponible cuando llegue nuestro gran día.</p>
+    <p>¡Gracias por acompañarnos! ❤️</p>
+  </section>
+
+  <section class="panel" id="uploadPanel" style="display:none;">
+
     <h2>Comparte tus recuerdos</h2>
+
     <p>Selecciona las fotos y vídeos que quieras enviarnos.</p>
+
     <p>¿Quién comparte estos recuerdos?</p>
-<input
-  type="text"
-  id="guestName"
-  class="guest-name"
-  placeholder="Escribe tu nombre"
-  maxlength="40"
-  autocomplete="name"
->
+
+    <input
+      type="text"
+      id="guestName"
+      class="guest-name"
+      placeholder="Escribe tu nombre"
+      maxlength="40"
+      autocomplete="name"
+    >
 
     <label class="upload" for="files">
       🌿 Seleccionar fotos y vídeos
     </label>
-    <input id="files" type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm,video/3gpp,video/x-msvideo" multiple>
 
-    <div id="fileList">Todavía no has seleccionado archivos.</div>
+    <input
+      id="files"
+      type="file"
+      accept="image/jpeg,image/png,image/gif,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm,video/3gpp,video/x-msvideo"
+      multiple
+    >
+
+    <div id="fileList">
+      Todavía no has seleccionado archivos.
+    </div>
+
     <button id="send" disabled>Enviar recuerdos</button>
+
     <div id="status" role="status"></div>
+
   </section>
 
+  <section class="panel" id="ranking">
 
-<section class="panel" id="ranking">
-  <h2>🏆 Ranking de recuerdos</h2>
-  <p>¿Quién está compartiendo más fotografías?</p>
+    <h2>🏆 Ranking de recuerdos</h2>
 
-  <div id="totalFotos" class="competition-message">
-    📸 Contando nuestros recuerdos...
-  </div>
+    <p>¿Quién está compartiendo más fotografías?</p>
 
-  <div id="rankingList">
-    Cargando clasificación...
-  </div>
-</section>
+    <div id="totalFotos" class="competition-message">
+      📸 Contando nuestros recuerdos...
+    </div>
 
-<section class="panel" id="penalizaciones">
-  <h2>⚖️ Movimientos del ranking</h2>
-  <p>Las fotografías rechazadas y sus motivos.</p>
+    <div id="rankingList">
+      Cargando clasificación...
+    </div>
 
-  <div id="penalizacionesList">
-    Consultando movimientos...
-  </div>
-</section>
+  </section>
 
+  <section class="panel" id="penalizaciones">
+
+    <h2>⚖️ Movimientos del ranking</h2>
+
+    <p>Las fotografías rechazadas y sus motivos.</p>
+
+    <div id="penalizacionesList">
+      Consultando movimientos...
+    </div>
+
+  </section>
 
   <footer>
-  <div class="footer-flower">❀</div>
-  <p>Los mejores recuerdos se crean juntos.</p>
-  <span>Gracias por formar parte de nuestra historia</span>
-  <div class="footer-date">ISAAC &amp; PATRICIA · 25.09.2027</div>
-</footer>
-<div class="leaves">
-  ❀
-  <a href="https://script.google.com/macros/s/AKfycbwEo_-bcNY02gc010xv9VqJ4cq_Nn_ht49oE6T7LyGzqjqSxx8idVXhv2RIivbukgHH/exec?page=admin"
-     target="_blank"
-     style="display:inline-block; padding:15px; color:inherit; text-decoration:none; cursor:pointer; position:relative; z-index:10;">
-    ✿
-  </a>
-  ❀
-</div>
+
+    <div class="footer-flower">❀</div>
+
+    <p>Los mejores recuerdos se crean juntos.</p>
+
+    <span>Gracias por formar parte de nuestra historia</span>
+
+    <div class="footer-date">
+      ISAAC &amp; PATRICIA · 25.09.2027
+    </div>
+
+  </footer>
+
+  <div class="leaves">
+    ❀
+
+    <a
+      href="https://script.google.com/macros/s/AKfycbwEo_-bcNY02gc010xv9VqJ4cq_Nn_ht49oE6T7LyGzqjqSxx8idVXhv2RIivbukgHH/exec?page=admin"
+      target="_blank"
+      style="display:inline-block; padding:15px; color:inherit; text-decoration:none; cursor:pointer; position:relative; z-index:10;"
+    >
+      ✿
+    </a>
+
+    ❀
+  </div>
+
 </main>
 
-<iframe name="uploadFrame" id="uploadFrame" style="display:none"></iframe>
+<iframe
+  name="uploadFrame"
+  id="uploadFrame"
+  style="display:none">
+</iframe>
 
-<form id="uploadForm"
-      method="POST"
-      target="uploadFrame"
-      action="https://script.google.com/macros/s/AKfycbwEo_-bcNY02gc010xv9VqJ4cq_Nn_ht49oE6T7LyGzqjqSxx8idVXhv2RIivbukgHH/exec">
+<form
+  id="uploadForm"
+  method="POST"
+  target="uploadFrame"
+  action="https://script.google.com/macros/s/AKfycbwEo_-bcNY02gc010xv9VqJ4cq_Nn_ht49oE6T7LyGzqjqSxx8idVXhv2RIivbukgHH/exec"
+>
+
   <input type="hidden" name="data" id="dataField">
-  <input type="hidden" name="fileName" id="nameField">
-  <input type="hidden" name="mimeType" id="mimeField">
-</form>
 
+  <input type="hidden" name="fileName" id="nameField">
+
+  <input type="hidden" name="mimeType" id="mimeField">
+
+</form>
 <script>
 const filesInput = document.getElementById('files');
 const sendButton = document.getElementById('send');
@@ -637,13 +946,14 @@ filesInput.addEventListener('change', () => {
   selectedFiles = Array.from(filesInput.files);
   const total = selectedFiles.reduce((sum, f) => sum + f.size, 0);
 
- fileList.textContent = selectedFiles.length
+  fileList.textContent = selectedFiles.length
     ? 'Has seleccionado ' + selectedFiles.length +
       (selectedFiles.length === 1 ? ' archivo:\n' : ' archivos:\n') +
       selectedFiles.map(f => '• ' + f.name).join('\n')
     : 'Todavía no has seleccionado archivos.';
 
   const tooLarge = selectedFiles.some(f => f.size > 20 * 1024 * 1024);
+
   sendButton.disabled = !selectedFiles.length || tooLarge || uploading;
 
   statusBox.textContent = tooLarge
@@ -661,12 +971,13 @@ function sendNext() {
 
   const file = selectedFiles[currentIndex];
 
-if (file.size > 20 * 1024 * 1024) {
+  if (file.size > 20 * 1024 * 1024) {
     statusBox.textContent = 'El archivo ' + file.name + ' supera los 20 MB.';
     uploading = false;
     sendButton.disabled = false;
     return;
   }
+
   statusBox.textContent =
     'Preparando archivo ' + (currentIndex + 1) +
     ' de ' + selectedFiles.length + ': ' + file.name;
@@ -677,10 +988,13 @@ if (file.size > 20 * 1024 * 1024) {
     const base64 = reader.result.split(',')[1];
 
     document.getElementById('dataField').value = base64;
-    const guestName = document.getElementById('guestName').value.trim();
-document.getElementById('nameField').value = (guestName ? guestName + ' - ' : '') + file.name;
-   document.getElementById('mimeField').value = file.type;
 
+    const guestName = document.getElementById('guestName').value.trim();
+
+    document.getElementById('nameField').value =
+      (guestName ? guestName + ' - ' : '') + file.name;
+
+    document.getElementById('mimeField').value = file.type;
 
     uploadTimeout = setTimeout(() => {
       if (uploading) {
@@ -727,17 +1041,20 @@ sendButton.addEventListener('click', () => {
   sendButton.disabled = true;
   sendNext();
 });
-  function actualizarCuentaAtras() {
+
+function actualizarCuentaAtras() {
   const fechaBoda = new Date('2027-09-25T00:00:00+02:00').getTime();
   const ahora = Date.now();
   const diferencia = fechaBoda - ahora;
-const subidaAbierta = diferencia <= 0;
 
-document.getElementById('uploadPanel').style.display =
-  subidaAbierta ? 'block' : 'none';
+  const subidaAbierta = diferencia <= 0;
 
-document.getElementById('lockedMessage').style.display =
-  subidaAbierta ? 'none' : 'block';
+  document.getElementById('uploadPanel').style.display =
+    subidaAbierta ? 'block' : 'none';
+
+  document.getElementById('lockedMessage').style.display =
+    subidaAbierta ? 'none' : 'block';
+
   if (diferencia <= 0) {
     document.getElementById('countdown').innerHTML =
       '<div style="width:100%">¡HOY ES NUESTRO GRAN DÍA! ❤️</div>';
@@ -757,18 +1074,20 @@ document.getElementById('lockedMessage').style.display =
 
 actualizarCuentaAtras();
 setInterval(actualizarCuentaAtras, 1000);
-  
+
 function mostrarRanking(datos) {
   const lista = document.getElementById('rankingList');
   lista.innerHTML = '';
-const totalFotos = (datos || []).reduce(
-  (total, invitado) => total + invitado.fotos,
-  0
-);
 
-document.getElementById('totalFotos').textContent =
-  '📸 Entre todos hemos compartido ' +
-  totalFotos + ' fotografías. ¡Y seguimos sumando recuerdos! ❤️';
+  const totalFotos = (datos || []).reduce(
+    (total, invitado) => total + invitado.fotos,
+    0
+  );
+
+  document.getElementById('totalFotos').textContent =
+    '📸 Entre todos hemos compartido ' +
+    totalFotos + ' fotografías. ¡Y seguimos sumando recuerdos! ❤️';
+
   if (!datos || datos.length === 0) {
     lista.textContent = '¡Todavía no hay fotografías en el ranking!';
     return;
@@ -864,14 +1183,15 @@ document.getElementById('totalFotos').textContent =
   });
 }
 
-
 function cargarRanking() {
   const anterior = document.getElementById('rankingScript');
   if (anterior) anterior.remove();
 
   const script = document.createElement('script');
   script.id = 'rankingScript';
-  script.src = 'https://script.google.com/macros/s/AKfycbwEo_-bcNY02gc010xv9VqJ4cq_Nn_ht49oE6T7LyGzqjqSxx8idVXhv2RIivbukgHH/exec?callback=mostrarRanking&t=' + Date.now();
+
+  script.src =
+    'https://script.google.com/macros/s/AKfycbwEo_-bcNY02gc010xv9VqJ4cq_Nn_ht49oE6T7LyGzqjqSxx8idVXhv2RIivbukgHH/exec?callback=mostrarRanking&t=' + Date.now();
 
   script.onerror = () => {
     document.getElementById('rankingList').textContent =
@@ -930,7 +1250,9 @@ function cargarPenalizaciones() {
 
   const script = document.createElement('script');
   script.id = 'penalizacionesScript';
-  script.src = 'https://script.google.com/macros/s/AKfycbwEo_-bcNY02gc010xv9VqJ4cq_Nn_ht49oE6T7LyGzqjqSxx8idVXhv2RIivbukgHH/exec?callback=mostrarPenalizaciones&t=' + Date.now();
+
+  script.src =
+    'https://script.google.com/macros/s/AKfycbwEo_-bcNY02gc010xv9VqJ4cq_Nn_ht49oE6T7LyGzqjqSxx8idVXhv2RIivbukgHH/exec?callback=mostrarPenalizaciones&t=' + Date.now();
 
   script.onerror = () => {
     document.getElementById('penalizacionesList').textContent =
@@ -942,10 +1264,28 @@ function cargarPenalizaciones() {
 
 cargarPenalizaciones();
 setInterval(cargarPenalizaciones, 30000);
-</script>
-</body>
-</html>
 
+
+// APERTURA DEL SOBRE
+
+document.getElementById('openEnvelope').addEventListener('click', () => {
+  const intro = document.getElementById('envelopeIntro');
+  const seal = document.getElementById('openEnvelope');
+
+  if (intro.classList.contains('is-opening')) return;
+
+  seal.disabled = true;
+  intro.classList.add('is-opening');
+
+  window.setTimeout(() => {
+    document.body.classList.add('site-open');
+    intro.classList.add('is-hidden');
+
+    window.setTimeout(() => intro.remove(), 850);
+  }, 950);
+});
+
+</script>
 
 </body>
 </html>
