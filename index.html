@@ -722,6 +722,24 @@ main {
 body.site-open #siteContent {
   opacity: 1;
   visibility: visible;
+  animation: invitacionAparece 1.8s ease both;
+}
+
+@keyframes invitacionAparece {
+  0% {
+    opacity: 0;
+    transform: translateY(35px) scale(.97);
+    filter: blur(5px);
+  }
+  60% {
+    opacity: .8;
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
 }
 
 @media (max-width: 480px) {
