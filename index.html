@@ -569,6 +569,7 @@ main {
   font-style: italic;
   font-weight: normal;
   letter-spacing: .5px;
+    animation: tituloElegante 2s ease both;
 }
 
 .envelope {
@@ -896,6 +897,24 @@ body.site-open #siteContent {
 
 .envelope-intro.is-opening .envelope {
   animation: none;
+}
+  @keyframes tituloElegante {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+    letter-spacing: 4px;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: .5px;
+  }
+}
+
+.envelope-intro.is-opening .envelope-heading {
+  opacity: 0;
+  transform: translateY(-15px);
+  transition: all .7s ease;
 }
 </style>
 </head>
