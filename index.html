@@ -751,34 +751,47 @@ body.site-open #siteContent {
 }
 /* DESTELLO DORADO AL ROMPER EL LACRE */
 
+.envelope {
+  isolation: isolate;
+}
+
 .envelope::after {
   content: "";
   position: absolute;
-  inset: -35%;
-  z-index: 6;
+  width: 180%;
+  height: 180%;
+  left: -40%;
+  top: -40%;
+  z-index: 10;
   pointer-events: none;
   opacity: 0;
-  transform: scale(.2);
-  background:
-    radial-gradient(circle, rgba(255,239,190,.95) 0%, rgba(214,177,105,.45) 18%, transparent 65%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255,245,210,.95) 0%,
+    rgba(218,184,113,.65) 15%,
+    rgba(218,184,113,.18) 35%,
+    transparent 68%
+  );
+  transform: scale(.1);
 }
 
 .envelope-intro.is-opening .envelope::after {
-  animation: destelloDorado 1.1s ease-out forwards;
+  animation: destelloDorado 1.2s ease-out forwards;
 }
 
 @keyframes destelloDorado {
   0% {
     opacity: 0;
-    transform: scale(.2);
+    transform: scale(.1);
   }
-  35% {
+  30% {
     opacity: 1;
-    transform: scale(1.1);
+    transform: scale(.8);
   }
   100% {
     opacity: 0;
-    transform: scale(1.8);
+    transform: scale(1.2);
   }
 }
 .envelope-paper {
