@@ -934,6 +934,82 @@ body.site-open #siteContent {
   transform: translateY(-15px);
   transition: all .7s ease;
 }
+  /* PETALOS QUE VUELAN AL ABRIR EL SOBRE */
+
+.petalos-apertura {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.petalos-apertura span {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  opacity: 0;
+  color: #d5b879;
+  font-size: 23px;
+  text-shadow: 0 2px 8px rgba(182,154,104,.4);
+}
+
+.envelope-intro.is-opening .petalos-apertura span {
+  animation: petalosVuelan 1.6s ease-out forwards;
+}
+
+.petalos-apertura span:nth-child(1) {
+  --x: -130px;
+  --y: -105px;
+  --r: -90deg;
+}
+
+.petalos-apertura span:nth-child(2) {
+  --x: 110px;
+  --y: -115px;
+  --r: 80deg;
+}
+
+.petalos-apertura span:nth-child(3) {
+  --x: -150px;
+  --y: 25px;
+  --r: 140deg;
+}
+
+.petalos-apertura span:nth-child(4) {
+  --x: 145px;
+  --y: 15px;
+  --r: -120deg;
+}
+
+.petalos-apertura span:nth-child(5) {
+  --x: -75px;
+  --y: 120px;
+  --r: 60deg;
+}
+
+.petalos-apertura span:nth-child(6) {
+  --x: 80px;
+  --y: 125px;
+  --r: -80deg;
+}
+
+@keyframes petalosVuelan {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.2) rotate(0);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--x)),
+      calc(-50% + var(--y))
+    ) scale(1.3) rotate(var(--r));
+  }
+}
 </style>
 </head>
 <body>
