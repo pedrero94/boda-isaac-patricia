@@ -1265,25 +1265,33 @@ function cargarPenalizaciones() {
 cargarPenalizaciones();
 setInterval(cargarPenalizaciones, 30000);
 
+// CAMBIO AUTOMÁTICO ENTRE MODO INVITACIÓN Y MODO BODA
 
-// APERTURA DEL SOBRE
+const fechaInicioBoda = new Date('2027-09-25T00:00:00+02:00');
+const modoBoda = Date.now() >= fechaInicioBoda.getTime();
 
-document.getElementById('openEnvelope').addEventListener('click', () => {
-  const intro = document.getElementById('envelopeIntro');
-  const seal = document.getElementById('openEnvelope');
+const intro = document.getElementById('envelopeIntro');
+const sello = document.getElementById('openEnvelope');
 
-  if (intro.classList.contains('is-opening')) return;
+if (modoBoda) {
+  document.body.classList.add('site-open');
+  if (intro) intro.remove();
 
-  seal.disabled = true;
-  intro.classList.add('is-opening');
+} else {
+  sello.addEventListener('click', () => {
+    if (intro.classList.contains('is-opening')) return;
 
-  window.setTimeout(() => {
-    document.body.classList.add('site-open');
-    intro.classList.add('is-hidden');
+    sello.disabled = true;
+    intro.classList.add('is-opening');
 
-    window.setTimeout(() => intro.remove(), 850);
-  }, 950);
-});
+    window.setTimeout(() => {
+      document.body.classList.add('site-open');
+      intro.classList.add('is-hidden');
+
+      window.setTimeout(() => intro.remove(), 850);
+    }, 950);
+  });
+}
 
 </script>
 
