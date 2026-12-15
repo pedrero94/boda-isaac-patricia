@@ -779,6 +779,42 @@ body.site-open #siteContent {
 .envelope-intro.is-opening .envelope::after {
   animation: destelloDorado 1.2s ease-out forwards;
 }
+  /* PARTICULAS DORADAS */
+
+.envelope::before {
+  content: "✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦";
+  position: absolute;
+  z-index: 11;
+  left: 50%;
+  top: 54%;
+  width: 280px;
+  color: #c6a15f;
+  font-size: 19px;
+  letter-spacing: 12px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.2);
+}
+
+.envelope-intro.is-opening .envelope::before {
+  animation: particulasDoradas 1.3s ease-out forwards;
+}
+
+@keyframes particulasDoradas {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.2) rotate(0);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(15deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.8) rotate(35deg);
+  }
+}
 
 @keyframes destelloDorado {
   0% {
