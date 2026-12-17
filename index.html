@@ -1577,6 +1577,54 @@ function cargarRanking() {
 }
 
 cargarRanking();
+  // CONSULTAR RETOS SECRETOS
+
+document.getElementById('consultarRetos').addEventListener('click', () => {
+  const nombre = document.getElementById('nombreRetos').value.trim();
+  const resultado = document.getElementById('retosSecretos');
+
+  if (!nombre) {
+    resultado.textContent = 'Por favor, escribe tu nombre.';
+    return;
+  }
+
+  resultado.textContent = 'Buscando tus misiones secretas...';
+
+  const anterior = document.getElementById('retosSecretosScript');
+  if (anterior) anterior.remove();
+
+  const script = document.createElement('script');
+  script.id = 'retosSecretosScript';
+
+  window.mostrarRetosSecretos = function(datos) {
+    if (datos.error) {
+      resultado.textContent = datos.error;
+      return;
+    }
+
+    resultado.innerHTML = '<h3>🤫 ¡Estas son tus tres misiones!</h3>';
+
+    datos.retos.forEach(reto => {
+      const tarjeta = document.createElement('div');
+      tarjeta.className = 'challenge-section';
+      tarjeta.innerHTML =
+        '<strong>' + reto.titulo + '</strong><p>' +
+        reto.descripcion + '</p><strong>3 puntos</strong>';
+
+      resultado.appendChild(tarjeta);
+    });
+  };
+
+  script.src =
+    'https://script.google.com/macros/s/AKfycbwEo_-bcNY02gc010xv9VqJ4cq_Nn_ht49oE6T7LyGzqjqSxx8idVXhv2RIivbukgHH/exec?callback=mostrarRetosSecretos&nombre=' +
+    encodeURIComponent(nombre) + '&t=' + Date.now();
+
+  script.onerror = () => {
+    resultado.textContent = 'No se han podido cargar tus retos. Inténtalo de nuevo.';
+  };
+
+  document.body.appendChild(script);
+});
 setInterval(cargarRanking, 30000);
 
 
