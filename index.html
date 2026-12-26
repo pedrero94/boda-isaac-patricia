@@ -1681,6 +1681,76 @@ function cargarRetosComunes() {
 }
 
 cargarRetosComunes();
+  // SISTEMA DE ENVÍO DE FOTOGRAFÍAS DE RETOS
+
+let retoSeleccionado = null;
+let invitadoRetoSeleccionado = '';
+
+function seleccionarFotoReto(retoId, retoTitulo, esSecreto) {
+  const archivo = document.getElementById('archivoReto');
+
+  if (esSecreto) {
+    invitadoRetoSeleccionado =
+      document.getElementById('nombreRetos').value.trim();
+  } else {
+    invitadoRetoSeleccionado =
+      prompt('Escribe tu nombre para enviar la prueba:') || '';
+    invitadoRetoSeleccionado = invitadoRetoSeleccionado.trim();
+  }
+
+  if (!invitadoRetoSeleccionado) {
+    alert('Necesitas introducir tu nombre.');
+    return;
+  }
+
+  retoSeleccionado = {
+    id: retoId,
+    titulo: retoTitulo
+  };
+
+  archivo.value = '';
+  archivo.click();
+}
+
+document.getElementById('archivoReto').addEventListener('change', function() {
+  const archivo = this.files[0];
+
+  if (!archivo || !retoSeleccionado) return;
+
+  if (!archivo.type.startsWith('image/')) {
+    alert('Solo puedes enviar fotografías.');
+    return;
+  }
+
+  if (archivo.size > 20 * 1024 * 1024) {
+    alert('La fotografía no puede superar los 20 MB.');
+    return;
+  }
+
+  const lector = new FileReader();
+
+  lector.onload = function() {
+    const base64 = lector.result.split(',')[1];
+
+    document.getElementById('challengeDataField').value = base64;
+    document.getElementById('challengeNameField').value =
+      invitadoRetoSeleccionado + ' - ' + archivo.name;
+    document.getElementById('challengeMimeField').value = archivo.type;
+    document.getElementById('challengeGuestField').value =
+      invitadoRetoSeleccionado;
+    document.getElementById('challengeIdField').value =
+      retoSeleccionado.id;
+    document.getElementById('challengeTitleField').value =
+      retoSeleccionado.titulo;
+
+    document.getElementById('mensajeRetos').textContent =
+      'Enviando fotografía...';
+
+    document.getElementById('challengeUploadForm').submit();
+  };
+
+  lector.readAsDataURL(archivo);
+});
   // CONSULTAR RETOS SECRETOS
 
 document.getElementById('consultarRetos').addEventListener('click', () => {
