@@ -1425,13 +1425,33 @@ function sendNext() {
 }
 
 window.addEventListener('message', event => {
-  if (event.data && event.data.type === 'uploadResult' && uploading) {
+  if (!event.data || event.data.type !== 'uploadResult') return;
+
+  // RESPUESTA DE LOS RETOS
+  if (challengeUploading) {
+    challengeUploading = false;
+
+    if (event.data.success) {
+      document.getElementById('mensajeRetos').textContent =
+        '¡Fotografía enviada correctamente! Está pendiente de revisión. ❤️';
+    } else {
+      document.getElementById('mensajeRetos').textContent =
+        'Error al enviar la fotografía: ' + event.data.message;
+    }
+
+    retoSeleccionado = null;
+    return;
+  }
+
+  // RESPUESTA DE LAS SUBIDAS NORMALES
+  if (uploading) {
     clearTimeout(uploadTimeout);
 
     if (!event.data.success) {
       uploading = false;
       sendButton.disabled = false;
-      statusBox.textContent = 'Error al subir el archivo: ' + event.data.message;
+      statusBox.textContent =
+        'Error al subir el archivo: ' + event.data.message;
       return;
     }
 
@@ -1698,7 +1718,7 @@ cargarRetosComunes();
 
 let retoSeleccionado = null;
 let invitadoRetoSeleccionado = '';
-
+let challengeUploading = false;
 function seleccionarFotoReto(retoId, retoTitulo, esSecreto) {
   const archivo = document.getElementById('archivoReto');
 
@@ -1758,7 +1778,7 @@ document.getElementById('archivoReto').addEventListener('change', function() {
 
     document.getElementById('mensajeRetos').textContent =
       'Enviando fotografía...';
-
+challengeUploading = true;
     document.getElementById('challengeUploadForm').submit();
   };
 
