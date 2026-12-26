@@ -1217,8 +1217,16 @@ body.site-open #siteContent {
       <h3>🌿 Retos comunes</h3>
       <p>Estos retos están disponibles para todos los invitados.</p>
       <div id="retosComunes">
-        Cargando retos comunes...
-      </div>
+  <p>Cargando retos comunes...</p>
+</div>
+
+<div id="mensajeRetos" style="margin-top:15px;"></div>
+      <input
+  type="file"
+  id="archivoReto"
+  accept="image/jpeg,image/png,image/gif,image/webp,image/heic,image/heif"
+  style="display:none"
+>
     </div>
 
     <div class="challenge-section">
@@ -1633,6 +1641,46 @@ function cargarRanking() {
 }
 
 cargarRanking();
+  // CARGAR RETOS COMUNES
+function cargarRetosComunes() {
+  const resultado = document.getElementById('retosComunes');
+  resultado.textContent = 'Cargando retos comunes...';
+
+  const anterior = document.getElementById('retosComunesScript');
+  if (anterior) anterior.remove();
+
+  const script = document.createElement('script');
+  script.id = 'retosComunesScript';
+
+  window.mostrarRetosComunes = function(retos) {
+    resultado.innerHTML = '<h3>🏆 Retos comunes</h3>';
+
+    retos.forEach(reto => {
+      const tarjeta = document.createElement('div');
+      tarjeta.className = 'challenge-section';
+
+      tarjeta.innerHTML =
+        '<strong>' + reto.titulo + '</strong>' +
+        '<p>' + reto.descripcion + '</p>' +
+        '<strong>2 puntos</strong>';
+
+      resultado.appendChild(tarjeta);
+    });
+  };
+
+  script.src =
+    'https://script.google.com/macros/s/AKfycbwEo_-bcNY02gc010xv9VqJ4cq_Nn_ht49oE6T7LyGzqjqSxx8idVXhv2RIivbukgHH/exec?callback=mostrarRetosComunes&t=' +
+    Date.now();
+
+  script.onerror = () => {
+    resultado.textContent =
+      'No se han podido cargar los retos comunes.';
+  };
+
+  document.body.appendChild(script);
+}
+
+cargarRetosComunes();
   // CONSULTAR RETOS SECRETOS
 
 document.getElementById('consultarRetos').addEventListener('click', () => {
