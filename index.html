@@ -1751,10 +1751,35 @@ document.getElementById('archivoReto').addEventListener('change', function() {
 
   if (!archivo || !retoSeleccionado) return;
 
-  if (!archivo.type.startsWith('image/')) {
-    alert('Solo puedes enviar fotografías.');
-    return;
-  }
+const extension = archivo.name.split('.').pop().toLowerCase();
+
+const tiposImagen = {
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  gif: 'image/gif',
+  webp: 'image/webp',
+  heic: 'image/heic',
+  heif: 'image/heif'
+};
+
+const mimeType = archivo.type.startsWith('image/')
+  ? archivo.type
+  : (tiposImagen[extension] || '');
+
+const tiposPermitidos = [
+  'image/jpeg',
+  'image/png',
+  'image/gif',
+  'image/webp',
+  'image/heic',
+  'image/heif'
+];
+
+if (!tiposPermitidos.includes(mimeType)) {
+  alert('Solo puedes enviar fotografías en formatos compatibles.');
+  return;
+}
 
   if (archivo.size > 20 * 1024 * 1024) {
     alert('La fotografía no puede superar los 20 MB.');
@@ -1769,7 +1794,7 @@ document.getElementById('archivoReto').addEventListener('change', function() {
     document.getElementById('challengeDataField').value = base64;
     document.getElementById('challengeNameField').value =
       invitadoRetoSeleccionado + ' - ' + archivo.name;
-    document.getElementById('challengeMimeField').value = archivo.type;
+    document.getElementById('challengeMimeField').value = mimeType;
     document.getElementById('challengeGuestField').value =
       invitadoRetoSeleccionado;
     document.getElementById('challengeIdField').value =
@@ -1780,8 +1805,9 @@ document.getElementById('archivoReto').addEventListener('change', function() {
     document.getElementById('mensajeRetos').textContent =
       'Enviando fotografía...';
 challengeUploading = true;
-    document.getElementById('challengeUploadForm').submit();
-    window.clearTimeout(window.challengeUploadTimeout);
+  window.clearTimeout(window.challengeUploadTimeout);
+
+challengeUploading = true;
 
 window.challengeUploadTimeout = window.setTimeout(function() {
   if (challengeUploading) {
@@ -1792,6 +1818,8 @@ window.challengeUploadTimeout = window.setTimeout(function() {
       'La subida está tardando demasiado. Comprueba tu conexión e inténtalo de nuevo.';
   }
 }, 60000);
+
+document.getElementById('challengeUploadForm').submit();
   };
 
   lector.readAsDataURL(archivo);
