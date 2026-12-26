@@ -1429,6 +1429,7 @@ window.addEventListener('message', event => {
 
   // RESPUESTA DE LOS RETOS
   if (challengeUploading) {
+    clearTimeout(window.challengeUploadTimeout);
     challengeUploading = false;
 
     if (event.data.success) {
@@ -1780,6 +1781,17 @@ document.getElementById('archivoReto').addEventListener('change', function() {
       'Enviando fotografía...';
 challengeUploading = true;
     document.getElementById('challengeUploadForm').submit();
+    window.clearTimeout(window.challengeUploadTimeout);
+
+window.challengeUploadTimeout = window.setTimeout(function() {
+  if (challengeUploading) {
+    challengeUploading = false;
+    retoSeleccionado = null;
+
+    document.getElementById('mensajeRetos').textContent =
+      'La subida está tardando demasiado. Comprueba tu conexión e inténtalo de nuevo.';
+  }
+}, 60000);
   };
 
   lector.readAsDataURL(archivo);
