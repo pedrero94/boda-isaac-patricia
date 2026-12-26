@@ -1791,15 +1791,30 @@ document.getElementById('consultarRetos').addEventListener('click', () => {
 
     resultado.innerHTML = '<h3>🤫 ¡Estas son tus tres misiones!</h3>';
 
-    datos.retos.forEach(reto => {
-      const tarjeta = document.createElement('div');
-      tarjeta.className = 'challenge-section';
-      tarjeta.innerHTML =
-        '<strong>' + reto.titulo + '</strong><p>' +
-        reto.descripcion + '</p><strong>3 puntos</strong>';
+   datos.retos.forEach(reto => {
+  const tarjeta = document.createElement('div');
+  tarjeta.className = 'challenge-section';
 
-      resultado.appendChild(tarjeta);
-    });
+  const titulo = document.createElement('strong');
+  titulo.textContent = reto.titulo;
+
+  const descripcion = document.createElement('p');
+  descripcion.textContent = reto.descripcion;
+
+  const puntos = document.createElement('strong');
+  puntos.textContent = '3 puntos';
+
+  const boton = document.createElement('button');
+  boton.type = 'button';
+  boton.textContent = '📸 Enviar fotografía';
+
+  boton.addEventListener('click', function() {
+    seleccionarFotoReto('S' + reto.id, reto.titulo, true);
+  });
+
+  tarjeta.append(titulo, descripcion, puntos, boton);
+  resultado.appendChild(tarjeta);
+});
   };
 
   script.src =
