@@ -1478,21 +1478,33 @@ function mostrarRanking(datos) {
   const lista = document.getElementById('rankingList');
   lista.innerHTML = '';
 
-  const totalFotos = (datos || []).reduce(
-    (total, invitado) => total + invitado.fotos,
-    0
+  datos = (datos || []).map(invitado => ({
+    ...invitado,
+    fotos: Number(invitado.fotos) || 0,
+    puntosRetos: Number(invitado.puntosRetos) || 0,
+    total: Number(invitado.total) ||
+      (Number(invitado.fotos) || 0) +
+      (Number(invitado.puntosRetos) || 0)
+  }));
+
+  const totalFotos = datos.reduce(
+    (total, invitado) => total + invitado.fotos, 0
+  );
+
+  const totalPuntos = datos.reduce(
+    (total, invitado) => total + invitado.total, 0
   );
 
   document.getElementById('totalFotos').textContent =
-    '📸 Entre todos hemos compartido ' +
-    totalFotos + ' fotografías. ¡Y seguimos sumando recuerdos! ❤️';
+    '📸 ' + totalFotos + ' fotografías compartidas · 🏆 ' +
+    totalPuntos + ' puntos acumulados. ¡Seguimos sumando recuerdos! ❤️';
 
-  if (!datos || datos.length === 0) {
-    lista.textContent = '¡Todavía no hay fotografías en el ranking!';
+  if (datos.length === 0) {
+    lista.textContent = '¡Todavía no hay participantes en el ranking!';
     return;
   }
 
-  // Podio de los tres primeros
+  // PODIO DE LOS TRES PRIMEROS
   const podio = document.createElement('div');
   podio.className = 'ranking-podium';
 
@@ -1517,43 +1529,52 @@ function mostrarRanking(datos) {
     nombre.className = 'podium-name';
     nombre.textContent = invitado.nombre;
 
-    const fotos = document.createElement('span');
-    fotos.className = 'podium-count';
-    fotos.textContent = invitado.fotos + ' fotos';
+    const puntos = document.createElement('span');
+    puntos.className = 'podium-count';
+    puntos.textContent =
+      invitado.total + ' puntos';
 
-    tarjeta.append(medalla, nombre, fotos);
+    const desglose = document.createElement('small');
+    desglose.textContent =
+      invitado.fotos + ' fotos · ' +
+      invitado.puntosRetos + ' puntos de retos';
+
+    tarjeta.append(medalla, nombre, puntos, desglose);
     podio.appendChild(tarjeta);
   });
 
   lista.appendChild(podio);
 
-  // Mensaje de competición
+  // MENSAJE DE COMPETICIÓN
   if (datos.length >= 4) {
     const tercero = datos[2];
     const cuarto = datos[3];
-    const diferencia = tercero.fotos - cuarto.fotos + 1;
+    const diferencia = tercero.total - cuarto.total + 1;
 
     const mensaje = document.createElement('div');
     mensaje.className = 'competition-message';
 
     if (diferencia === 1) {
-      mensaje.textContent = '🔥 ¡' + cuarto.nombre +
-        ' está empatado con el tercer puesto! ¡Una foto puede cambiarlo todo!';
+      mensaje.textContent =
+        '🔥 ¡' + cuarto.nombre +
+        ' está empatado con el tercer puesto! ¡Todo puede cambiar!';
     } else {
-      mensaje.textContent = '🔥 ¡A ' + cuarto.nombre +
-        ' le faltan ' + diferencia +
-        ' fotos para entrar en el podio!';
+      mensaje.textContent =
+        '🔥 ¡A ' + cuarto.nombre +
+        ' le falta ' + diferencia +
+        ' punto(s) para entrar en el podio!';
     }
 
     lista.appendChild(mensaje);
   } else {
     const mensaje = document.createElement('div');
     mensaje.className = 'competition-message';
-    mensaje.textContent = '¡Animaos a subir fotos! Todavía hay puestos en el podio por conquistar. ❤️';
+    mensaje.textContent =
+      '¡Animaos a participar! Todavía hay puestos en el podio por conquistar. ❤️';
     lista.appendChild(mensaje);
   }
 
-  // Clasificación completa
+  // CLASIFICACIÓN COMPLETA
   const titulo = document.createElement('h3');
   titulo.textContent = 'Clasificación completa';
   titulo.style.textAlign = 'center';
@@ -1574,13 +1595,24 @@ function mostrarRanking(datos) {
 
     const puntos = document.createElement('span');
     puntos.className = 'ranking-points';
-    puntos.textContent = invitado.fotos +
-      (invitado.fotos === 1 ? ' foto' : ' fotos');
+    puntos.textContent =
+      invitado.total + ' puntos';
 
     fila.append(puesto, nombre, puntos);
     lista.appendChild(fila);
+
+    const desglose = document.createElement('div');
+    desglose.style.textAlign = 'right';
+    desglose.style.fontSize = '12px';
+    desglose.style.color = '#78866f';
+    desglose.textContent =
+      invitado.fotos + ' fotos · ' +
+      invitado.puntosRetos + ' puntos de retos';
+
+    lista.appendChild(desglose);
   });
 }
+
 
 function cargarRanking() {
   const anterior = document.getElementById('rankingScript');
