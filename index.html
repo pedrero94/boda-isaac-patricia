@@ -1802,11 +1802,10 @@ if (!tiposPermitidos.includes(mimeType)) {
     document.getElementById('challengeTitleField').value =
       retoSeleccionado.titulo;
 
-    document.getElementById('mensajeRetos').textContent =
-      'Enviando fotografía...';
-challengeUploading = true;
-  window.clearTimeout(window.challengeUploadTimeout);
+   document.getElementById('mensajeRetos').textContent =
+  'Enviando fotografía...';
 
+window.clearTimeout(window.challengeUploadTimeout);
 challengeUploading = true;
 
 window.challengeUploadTimeout = window.setTimeout(function() {
