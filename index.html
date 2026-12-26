@@ -1305,6 +1305,30 @@ body.site-open #siteContent {
   <input type="hidden" name="mimeType" id="mimeField">
 
 </form>
+  
+<!-- FORMULARIO INDEPENDIENTE PARA LAS PRUEBAS DE LOS RETOS -->
+
+<iframe
+  name="challengeUploadFrame"
+  id="challengeUploadFrame"
+  style="display:none">
+</iframe>
+
+<form
+  id="challengeUploadForm"
+  method="POST"
+  target="challengeUploadFrame"
+  action="https://script.google.com/macros/s/AKfycbwEo_-bcNY02gc010xv9VqJ4cq_Nn_ht49oE6T7LyGzqjqSxx8idVXhv2RIivbukgHH/exec"
+>
+  <input type="hidden" name="data" id="challengeDataField">
+  <input type="hidden" name="fileName" id="challengeNameField">
+  <input type="hidden" name="mimeType" id="challengeMimeField">
+  <input type="hidden" name="tipo" value="reto">
+  <input type="hidden" name="invitado" id="challengeGuestField">
+  <input type="hidden" name="retoId" id="challengeIdField">
+  <input type="hidden" name="retoTitulo" id="challengeTitleField">
+</form>
+
 <script>
 const filesInput = document.getElementById('files');
 const sendButton = document.getElementById('send');
