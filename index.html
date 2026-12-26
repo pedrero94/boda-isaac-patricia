@@ -1652,21 +1652,34 @@ function cargarRetosComunes() {
   const script = document.createElement('script');
   script.id = 'retosComunesScript';
 
-  window.mostrarRetosComunes = function(retos) {
-    resultado.innerHTML = '<h3>🏆 Retos comunes</h3>';
+ window.mostrarRetosComunes = function(retos) {
+  resultado.innerHTML = '<h3>🏆 Retos comunes</h3>';
 
-    retos.forEach(reto => {
-      const tarjeta = document.createElement('div');
-      tarjeta.className = 'challenge-section';
+  retos.forEach(reto => {
+    const tarjeta = document.createElement('div');
+    tarjeta.className = 'challenge-section';
 
-      tarjeta.innerHTML =
-        '<strong>' + reto.titulo + '</strong>' +
-        '<p>' + reto.descripcion + '</p>' +
-        '<strong>2 puntos</strong>';
+    const titulo = document.createElement('strong');
+    titulo.textContent = reto.titulo;
 
-      resultado.appendChild(tarjeta);
+    const descripcion = document.createElement('p');
+    descripcion.textContent = reto.descripcion;
+
+    const puntos = document.createElement('strong');
+    puntos.textContent = '2 puntos';
+
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.textContent = '📸 Enviar fotografía';
+
+    boton.addEventListener('click', function() {
+      seleccionarFotoReto(reto.id, reto.titulo, false);
     });
-  };
+
+    tarjeta.append(titulo, descripcion, puntos, boton);
+    resultado.appendChild(tarjeta);
+  });
+};
 
   script.src =
     'https://script.google.com/macros/s/AKfycbwEo_-bcNY02gc010xv9VqJ4cq_Nn_ht49oE6T7LyGzqjqSxx8idVXhv2RIivbukgHH/exec?callback=mostrarRetosComunes&t=' +
