@@ -1427,8 +1427,13 @@ function sendNext() {
 window.addEventListener('message', event => {
   if (!event.data || event.data.type !== 'uploadResult') return;
 
+  const iframeRetos = document.getElementById('challengeUploadFrame');
+  const iframeNormal = document.getElementById('uploadFrame');
+
   // RESPUESTA DE LOS RETOS
-  if (challengeUploading) {
+  if (event.source === iframeRetos.contentWindow) {
+    if (!challengeUploading) return;
+
     clearTimeout(window.challengeUploadTimeout);
     challengeUploading = false;
 
@@ -1445,7 +1450,7 @@ window.addEventListener('message', event => {
   }
 
   // RESPUESTA DE LAS SUBIDAS NORMALES
-  if (uploading) {
+  if (event.source === iframeNormal.contentWindow && uploading) {
     clearTimeout(uploadTimeout);
 
     if (!event.data.success) {
