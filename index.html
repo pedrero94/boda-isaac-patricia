@@ -1721,6 +1721,10 @@ let retoSeleccionado = null;
 let invitadoRetoSeleccionado = '';
 let challengeUploading = false;
 function seleccionarFotoReto(retoId, retoTitulo, esSecreto) {
+    if (challengeUploading) {
+    alert('Espera a que termine la subida de la fotografía anterior.');
+    return;
+  }
   const archivo = document.getElementById('archivoReto');
 
   if (esSecreto) {
@@ -1732,10 +1736,15 @@ function seleccionarFotoReto(retoId, retoTitulo, esSecreto) {
     invitadoRetoSeleccionado = invitadoRetoSeleccionado.trim();
   }
 
-  if (!invitadoRetoSeleccionado) {
-    alert('Necesitas introducir tu nombre.');
-    return;
-  }
+ if (!invitadoRetoSeleccionado) {
+  alert('Necesitas introducir tu nombre.');
+  return;
+}
+
+if (invitadoRetoSeleccionado.length > 40) {
+  alert('El nombre no puede superar los 40 caracteres.');
+  return;
+}
 
   retoSeleccionado = {
     id: retoId,
@@ -1789,8 +1798,23 @@ if (!tiposPermitidos.includes(mimeType)) {
   const lector = new FileReader();
 
   lector.onload = function() {
-    const base64 = lector.result.split(',')[1];
+    if (!lector.result || typeof lector.result !== 'string' || !lector.result.includes(',')) {
+  retoSeleccionado = null;
 
+  document.getElementById('mensajeRetos').textContent =
+    'No se ha podido preparar la fotografía. Inténtalo de nuevo.';
+
+  return;
+}
+    const base64 = lector.result.split(',')[1];
+if (!base64) {
+  retoSeleccionado = null;
+
+  document.getElementById('mensajeRetos').textContent =
+    'La fotografía está vacía o no se ha podido procesar.';
+
+  return;
+}
     document.getElementById('challengeDataField').value = base64;
     document.getElementById('challengeNameField').value =
       invitadoRetoSeleccionado + ' - ' + archivo.name;
@@ -1820,7 +1844,12 @@ window.challengeUploadTimeout = window.setTimeout(function() {
 
 document.getElementById('challengeUploadForm').submit();
   };
+lector.onerror = function() {
+  retoSeleccionado = null;
 
+  document.getElementById('mensajeRetos').textContent =
+    'No se ha podido leer la fotografía. Prueba con otra imagen.';
+};
   lector.readAsDataURL(archivo);
 });
   // CONSULTAR RETOS SECRETOS
